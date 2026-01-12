@@ -1,0 +1,17 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: ccesa-backend
+    ports:
+      - "12000:3000"
+    env_file:
+      - ./backend/.env
+
+  frontend:
+    build: ./frontend
+    container_name: ccesa-frontend
+    ports:
+      - "10000:80"
+    depends_on:
+      - backend
